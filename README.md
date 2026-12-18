@@ -1,13 +1,221 @@
 <div align="center">
 
-**Language:** [English](#english) · [Español](#español)
+<sub>Click a language to open it. The other language closes.<br>Haz clic en un idioma para abrirlo. El otro idioma se cierra.</sub>
 
 </div>
 
+<details name="lang">
+<summary><strong>Español</strong></summary>
+
+<div align="center">
+
+<img src="assets/logo-black.png" alt="XMusic logo" width="140" />
+
+# XMusic TV
+
+### YouTube Music para Android TV
+
+Un cliente de música moderno, rápido y pensado para el mando a distancia.  
+Interfaz Compose for TV, búsqueda por voz, letras sincronizadas y reproducción de alta calidad.
+
+<br/>
+
+[![Latest release](https://img.shields.io/github/v/release/mjeq1/XMusic-TV?style=for-the-badge&labelColor=0d1117&color=fa2f47)](https://github.com/mjeq1/XMusic-TV/releases)
+[![License](https://img.shields.io/github/license/mjeq1/XMusic-TV?style=for-the-badge&labelColor=0d1117&color=fa2f47)](https://github.com/mjeq1/XMusic-TV/blob/main/LICENSE)
+[![Platform](https://img.shields.io/badge/Android%20TV-API%2026%2B-3ddc84?style=for-the-badge&labelColor=0d1117)](https://developer.android.com/tv)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7f52ff?style=for-the-badge&labelColor=0d1117)](https://kotlinlang.org)
+
+<br/>
+
+<img src="assets/banner-black-es.png" alt="XMusic TV banner" width="100%" />
+
+</div>
+
+---
+
+## Descripción
+
+**XMusic TV** lleva la experiencia de YouTube Music a tu televisor con una interfaz diseñada para pantallas grandes y controles remotos. Navega con el D-pad, busca por voz desde el mando, reproduce tus listas y disfruta de letras sincronizadas, portadas animadas y audio de alta calidad.
+
+El proyecto incluye la app de Android TV, la app de Android, la app de Wear OS, la versión web y el servidor de Listen Together. Todo el código fuente está disponible bajo licencia GPLv3.
+
+> [!IMPORTANT]
+> XMusic no está afiliado, respaldado ni conectado con YouTube, Google ni sus empresas relacionadas. Usa el proyecto bajo tu propia responsabilidad.
+
+---
+
+## Características
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### Android TV
+- Interfaz **Compose for TV** con navegación por D-pad.
+- **Búsqueda por voz** integrada con Whisper en el dispositivo.
+- Menú de acciones con el botón **OK** del mando.
+- Pantalla de reproducción a pantalla completa con portada, letras y cola.
+- Inicio, Explorar, Biblioteca, Búsqueda y Ajustes adaptados a TV.
+- Ajustes de rendimiento y memoria para televisores con poca RAM.
+- Instalación independiente con el paquete `com.xmusic.tv`.
+
+</td>
+<td width="50%" valign="top">
+
+### Música y reproducción
+- Búsqueda y reproducción de contenido de YouTube Music.
+- Audio de alta calidad con fuentes de módulos y fallback a YouTube Music.
+- **Letras sincronizadas** palabra por palabra.
+- Portadas animadas y temas dinámicos basados en el arte.
+- Cola de reproducción, radio, mezcla y reproducción sin cortes.
+- Descargas sin conexión y biblioteca local.
+- Integración con Last.fm, ListenBrainz, Discord y Spotify.
+
+</td>
+</tr>
+</table>
+
+### Más funciones
+- **Listen Together**: escucha en grupo con invitaciones y cola compartida.
+- **Wear OS**: controla la reproducción desde tu reloj.
+- **Web y escritorio**: reproductor web, extensión de navegador y app de escritorio.
+- **Backend propio**: servidor Go para invitaciones y sincronización.
+- **Código nativo**: análisis de audio, mezcla de bucles y salida USB bit-perfect.
+
+---
+
+## Descarga
+
+La última versión está en la página de **[Releases](https://github.com/mjeq1/XMusic-TV/releases)**.
+
+| Archivo | Dispositivo |
+| --- | --- |
+| `XMusicTV-v1.0.1-armeabi-v7a.apk` | Android TV con CPU ARM de 32 bits (recomendado para TV boxes) |
+| `XMusicTV-v1.0.1-arm64-v8a.apk` | Android TV con CPU ARM de 64 bits |
+| `XMusicTV-v1.0.1-x86_64.apk` | Emuladores y dispositivos x86_64 |
+| `XMusicTV-v1.0.1-universal.apk` | Un solo APK para todas las arquitecturas |
+
+> La release principal incluye el APK **armeabi-v7a**, probado en un televisor FUSE 4K.
+
+### Instalar en Android TV
+
+1. Activa **Opciones de desarrollador** y **Depuración USB/ADB** en tu televisor.
+2. Conecta el televisor a la misma red que tu PC.
+3. Instala el APK por ADB:
+
+```bash
+adb connect 192.168.1.100:5555
+adb install -r XMusicTV-v1.0.1-armeabi-v7a.apk
+```
+
+También puedes copiar el APK a un USB o usar una app como **Downloader** para instalarlo desde el televisor.
+
+---
+
+## Compilar desde el código
+
+### Requisitos
+- JDK 17
+- Android SDK con las plataformas y build-tools necesarios
+- Gradle Wrapper incluido en el repositorio
+
+### Android TV
+
+```bash
+export ANDROID_HOME="$HOME/Android/Sdk"
+./gradlew :tv:assembleProdRelease
+```
+
+El APK se genera en:
+
+```text
+tv/build/outputs/apk/prod/release/tv-prod-armeabi-v7a-release.apk
+```
+
+### Android (teléfono)
+
+```bash
+./gradlew :app:assembleProdRelease
+```
+
+### Wear OS
+
+```bash
+./gradlew :wearos:assembleProdRelease
+```
+
+### Web
+
+```bash
+cd web
+pnpm install
+pnpm build
+```
+
+> Si no existe `keystore.properties`, la compilación de release usa la firma de depuración para que el APK se pueda instalar directamente. Para publicar una release firmada, crea tu propio keystore y configura `keystore.properties` (ver `keystore.properties.example`).
+
+---
+
+## Estructura del proyecto
+
+```text
+.
+├── app/          App Android (teléfono) y recursos compartidos
+├── tv/           App Android TV con Compose for TV
+├── shared/       Lógica compartida: reproducción, datos, red y modelos
+├── sharedUi/     Componentes de interfaz compartidos
+├── wearos/       App para Wear OS y protocolo con el teléfono
+├── web/          Reproductor web, escritorio y extensión de navegador
+├── native/       Código C/C++ para análisis de audio y audio USB
+├── backend/      Servidor Go de Listen Together
+├── assets/       Logo y banner del proyecto
+└── docs/         Documentación adicional
+```
+
+---
+
+## Tecnología
+
+- **Kotlin** + **Jetpack Compose** / **Compose for TV**
+- **Media3 / ExoPlayer** para reproducción y efectos
+- **Ktor** y **kotlinx.serialization** para red y datos
+- **Coil 3** para imágenes y **Haze** para efectos de cristal
+- **Whisper** para reconocimiento de voz en el dispositivo
+- **C/C++** con CMake para análisis de audio y salida USB
+- **Go** para el backend de Listen Together
+- **TypeScript / React / Vite** para la versión web
+
+---
+
+## Contribuir
+
+Las contribuciones son bienvenidas. Abre un **issue** para reportar errores o proponer mejoras, y envía un **pull request** con cambios pequeños y enfocados.
+
+Antes de enviar un PR:
+- Compila el módulo que modificaste.
+- Prueba el cambio en un dispositivo o emulador cuando sea posible.
+- Mantén el estilo y las convenciones del proyecto.
+
+---
+
+## Licencia
+
+Este proyecto se distribuye bajo la **GNU General Public License v3.0 (GPLv3)**. Consulta el archivo [LICENSE](LICENSE) para más detalles.
+
+XMusic está basado en código abierto bajo GPLv3. Los avisos de copyright originales se conservan en los encabezados de los archivos fuente.
+
+---
+
+<div align="center">
+
+Hecho con ❤ para Android TV.
+
+</div>
+
+</details>
+
 <details name="lang" open>
 <summary><strong>English</strong></summary>
-
-<a id="english" name="english"></a>
 
 <div align="center">
 
@@ -211,220 +419,6 @@ XMusic is based on open-source code under GPLv3. Original copyright notices are 
 <div align="center">
 
 Made with ❤ for Android TV.
-
-</div>
-
-</details>
-
-<details name="lang">
-<summary><strong>Español</strong></summary>
-
-<a id="español" name="español"></a>
-
-<div align="center">
-
-[English](#english) · [**Español**](#español)
-
-<img src="assets/logo-black.png" alt="XMusic logo" width="140" />
-
-# XMusic TV
-
-### YouTube Music para Android TV
-
-Un cliente de música moderno, rápido y pensado para el mando a distancia.  
-Interfaz Compose for TV, búsqueda por voz, letras sincronizadas y reproducción de alta calidad.
-
-<br/>
-
-[![Latest release](https://img.shields.io/github/v/release/mjeq1/XMusic-TV?style=for-the-badge&labelColor=0d1117&color=fa2f47)](https://github.com/mjeq1/XMusic-TV/releases)
-[![License](https://img.shields.io/github/license/mjeq1/XMusic-TV?style=for-the-badge&labelColor=0d1117&color=fa2f47)](https://github.com/mjeq1/XMusic-TV/blob/main/LICENSE)
-[![Platform](https://img.shields.io/badge/Android%20TV-API%2026%2B-3ddc84?style=for-the-badge&labelColor=0d1117)](https://developer.android.com/tv)
-[![Kotlin](https://img.shields.io/badge/Kotlin-Compose-7f52ff?style=for-the-badge&labelColor=0d1117)](https://kotlinlang.org)
-
-<br/>
-
-<img src="assets/banner-black-es.png" alt="XMusic TV banner" width="100%" />
-
-</div>
-
----
-
-## Descripción
-
-**XMusic TV** lleva la experiencia de YouTube Music a tu televisor con una interfaz diseñada para pantallas grandes y controles remotos. Navega con el D-pad, busca por voz desde el mando, reproduce tus listas y disfruta de letras sincronizadas, portadas animadas y audio de alta calidad.
-
-El proyecto incluye la app de Android TV, la app de Android, la app de Wear OS, la versión web y el servidor de Listen Together. Todo el código fuente está disponible bajo licencia GPLv3.
-
-> [!IMPORTANT]
-> XMusic no está afiliado, respaldado ni conectado con YouTube, Google ni sus empresas relacionadas. Usa el proyecto bajo tu propia responsabilidad.
-
----
-
-## Características
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### Android TV
-- Interfaz **Compose for TV** con navegación por D-pad.
-- **Búsqueda por voz** integrada con Whisper en el dispositivo.
-- Menú de acciones con el botón **OK** del mando.
-- Pantalla de reproducción a pantalla completa con portada, letras y cola.
-- Inicio, Explorar, Biblioteca, Búsqueda y Ajustes adaptados a TV.
-- Ajustes de rendimiento y memoria para televisores con poca RAM.
-- Instalación independiente con el paquete `com.xmusic.tv`.
-
-</td>
-<td width="50%" valign="top">
-
-### Música y reproducción
-- Búsqueda y reproducción de contenido de YouTube Music.
-- Audio de alta calidad con fuentes de módulos y fallback a YouTube Music.
-- **Letras sincronizadas** palabra por palabra.
-- Portadas animadas y temas dinámicos basados en el arte.
-- Cola de reproducción, radio, mezcla y reproducción sin cortes.
-- Descargas sin conexión y biblioteca local.
-- Integración con Last.fm, ListenBrainz, Discord y Spotify.
-
-</td>
-</tr>
-</table>
-
-### Más funciones
-- **Listen Together**: escucha en grupo con invitaciones y cola compartida.
-- **Wear OS**: controla la reproducción desde tu reloj.
-- **Web y escritorio**: reproductor web, extensión de navegador y app de escritorio.
-- **Backend propio**: servidor Go para invitaciones y sincronización.
-- **Código nativo**: análisis de audio, mezcla de bucles y salida USB bit-perfect.
-
----
-
-## Descarga
-
-La última versión está en la página de **[Releases](https://github.com/mjeq1/XMusic-TV/releases)**.
-
-| Archivo | Dispositivo |
-| --- | --- |
-| `XMusicTV-v1.0.1-armeabi-v7a.apk` | Android TV con CPU ARM de 32 bits (recomendado para TV boxes) |
-| `XMusicTV-v1.0.1-arm64-v8a.apk` | Android TV con CPU ARM de 64 bits |
-| `XMusicTV-v1.0.1-x86_64.apk` | Emuladores y dispositivos x86_64 |
-| `XMusicTV-v1.0.1-universal.apk` | Un solo APK para todas las arquitecturas |
-
-> La release principal incluye el APK **armeabi-v7a**, probado en un televisor FUSE 4K.
-
-### Instalar en Android TV
-
-1. Activa **Opciones de desarrollador** y **Depuración USB/ADB** en tu televisor.
-2. Conecta el televisor a la misma red que tu PC.
-3. Instala el APK por ADB:
-
-```bash
-adb connect 192.168.1.100:5555
-adb install -r XMusicTV-v1.0.1-armeabi-v7a.apk
-```
-
-También puedes copiar el APK a un USB o usar una app como **Downloader** para instalarlo desde el televisor.
-
----
-
-## Compilar desde el código
-
-### Requisitos
-- JDK 17
-- Android SDK con las plataformas y build-tools necesarios
-- Gradle Wrapper incluido en el repositorio
-
-### Android TV
-
-```bash
-export ANDROID_HOME="$HOME/Android/Sdk"
-./gradlew :tv:assembleProdRelease
-```
-
-El APK se genera en:
-
-```text
-tv/build/outputs/apk/prod/release/tv-prod-armeabi-v7a-release.apk
-```
-
-### Android (teléfono)
-
-```bash
-./gradlew :app:assembleProdRelease
-```
-
-### Wear OS
-
-```bash
-./gradlew :wearos:assembleProdRelease
-```
-
-### Web
-
-```bash
-cd web
-pnpm install
-pnpm build
-```
-
-> Si no existe `keystore.properties`, la compilación de release usa la firma de depuración para que el APK se pueda instalar directamente. Para publicar una release firmada, crea tu propio keystore y configura `keystore.properties` (ver `keystore.properties.example`).
-
----
-
-## Estructura del proyecto
-
-```text
-.
-├── app/          App Android (teléfono) y recursos compartidos
-├── tv/           App Android TV con Compose for TV
-├── shared/       Lógica compartida: reproducción, datos, red y modelos
-├── sharedUi/     Componentes de interfaz compartidos
-├── wearos/       App para Wear OS y protocolo con el teléfono
-├── web/          Reproductor web, escritorio y extensión de navegador
-├── native/       Código C/C++ para análisis de audio y audio USB
-├── backend/      Servidor Go de Listen Together
-├── assets/       Logo y banner del proyecto
-└── docs/         Documentación adicional
-```
-
----
-
-## Tecnología
-
-- **Kotlin** + **Jetpack Compose** / **Compose for TV**
-- **Media3 / ExoPlayer** para reproducción y efectos
-- **Ktor** y **kotlinx.serialization** para red y datos
-- **Coil 3** para imágenes y **Haze** para efectos de cristal
-- **Whisper** para reconocimiento de voz en el dispositivo
-- **C/C++** con CMake para análisis de audio y salida USB
-- **Go** para el backend de Listen Together
-- **TypeScript / React / Vite** para la versión web
-
----
-
-## Contribuir
-
-Las contribuciones son bienvenidas. Abre un **issue** para reportar errores o proponer mejoras, y envía un **pull request** con cambios pequeños y enfocados.
-
-Antes de enviar un PR:
-- Compila el módulo que modificaste.
-- Prueba el cambio en un dispositivo o emulador cuando sea posible.
-- Mantén el estilo y las convenciones del proyecto.
-
----
-
-## Licencia
-
-Este proyecto se distribuye bajo la **GNU General Public License v3.0 (GPLv3)**. Consulta el archivo [LICENSE](LICENSE) para más detalles.
-
-XMusic está basado en código abierto bajo GPLv3. Los avisos de copyright originales se conservan en los encabezados de los archivos fuente.
-
----
-
-<div align="center">
-
-Hecho con ❤ para Android TV.
 
 </div>
 
