@@ -446,7 +446,8 @@ XMusic is based on open-source code under GPLv3. Original copyright notices are 
 
 <div align="center">
 
-Made with ❤ for Android TV.
+Made with ❤ for Android TV,
+Jeremias Quintero. ;-)
 
 </div>
 
