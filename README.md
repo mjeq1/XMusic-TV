@@ -222,7 +222,7 @@ XMusic está basado en código abierto bajo GPLv3. Los avisos de copyright origi
 
 <div align="center">
 
-Hecho con ❤ para Android TV.
+Hecho con ❤ para Android TV, Jeremias Quintero. ;-)
 
 </div>
 
