@@ -1,8 +1,11 @@
 <div align="center">
 
-[**English**](#english) · [Español](#español)
+**Language:** [English](#english) · [Español](#español)
 
 </div>
+
+<details name="lang" open>
+<summary><strong>English</strong></summary>
 
 <a id="english" name="english"></a>
 
@@ -211,7 +214,10 @@ Made with ❤ for Android TV.
 
 </div>
 
----
+</details>
+
+<details name="lang">
+<summary><strong>Español</strong></summary>
 
 <a id="español" name="español"></a>
 
@@ -421,3 +427,5 @@ XMusic está basado en código abierto bajo GPLv3. Los avisos de copyright origi
 Hecho con ❤ para Android TV.
 
 </div>
+
+</details>

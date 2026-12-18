@@ -65,7 +65,7 @@ jobs:
       - name: Build TV APKs
         run: |
           chmod +x gradlew
-          ./gradlew :tv:assembleProdRelease --no-daemon
+          bash .github/scripts/run-gradle.sh ./gradlew :tv:assembleProdRelease --no-daemon
 
       - name: Prepare XMusic-branded assets
         run: |
