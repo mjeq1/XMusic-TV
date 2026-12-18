@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.png" alt="XMusic logo" width="140" />
+<img src="assets/logo-black.png" alt="XMusic logo" width="140" />
 
 # XMusic TV
 
@@ -18,7 +18,7 @@ Interfaz Compose for TV, búsqueda por voz, letras sincronizadas y reproducción
 
 <br/>
 
-<img src="assets/banner.png" alt="XMusic TV banner" width="100%" />
+<img src="assets/banner-black.png" alt="XMusic TV banner" width="100%" />
 
 </div>
 
