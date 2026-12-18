@@ -1,0 +1,22 @@
+# Android Auto's start-up path. Profiles recorded from the phone UI (#2053) can't reach it:
+# only a trusted controller such as Android Auto may bind the library session, so the generator
+# can't record it. Without these rules the car path is only precompiled while a blanket
+# wildcard profile is in place.
+HSPLcom/xmusic/playback/PlaybackService$MediaLibraryCallback;->**(**)**
+HSPLcom/xmusic/playback/PlaybackService$MediaLibraryCallback$*;->**(**)**
+HSPLcom/xmusic/playback/CarArtwork;->**(**)**
+HSPLcom/xmusic/playback/CarArtworkProvider;->**(**)**
+HSPLcom/xmusic/playback/ShortLivedCache;->**(**)**
+HSPLcom/xmusic/playback/PlaybackService;->*forCar*(**)**
+HSPLcom/xmusic/playback/PlaybackService;->*withInlineCovers*(**)**
+HSPLcom/xmusic/playback/PlaybackService;->*createFolderItem*(**)**
+HSPLcom/xmusic/playback/PlaybackService;->*createGridPlaylistItem*(**)**
+HSPLcom/xmusic/playback/PlaybackService;->*createInfoItem*(**)**
+HSPLcom/xmusic/playback/PlaybackService;->*loadFailedItem*(**)**
+HSPLcom/xmusic/playback/PlaybackService;->*autoBrowseItems*(**)**
+HSPLcom/xmusic/playback/PlaybackService;->*browsePage*(**)**
+HSPLcom/xmusic/playback/PlaybackService;->*fetchBrowsePage*(**)**
+HSPLcom/xmusic/playback/PlaybackService;->*browseItemToGridItem*(**)**
+HSPLcom/xmusic/playback/PlaybackService;->*buildContentStyleBundle*(**)**
+HSPLcom/xmusic/playback/PlaybackService;->*playableStyleFor*(**)**
+HSPLcom/xmusic/playback/PlaybackService;->*paginate*(**)**

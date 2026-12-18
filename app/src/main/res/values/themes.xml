@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Compose owns all theming; this just gives an edge-to-edge, action-bar-free window. -->
+    <style name="Theme.XMusic" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+
+    <!--
+      Android Auto's colours for XMusic (manifest: com.google.android.gms.car.application.theme):
+      the car's highlights take XMusic's red. Only accents: Now Playing keeps the colours
+      Android Auto takes from each song's album artwork.
+    -->
+    <style name="Theme.XMusic.Car" parent="">
+        <item name="colorPrimary">@color/xmusic_red</item>
+        <item name="colorPrimaryDark">@color/xmusic_red</item>
+        <item name="colorAccent">@color/xmusic_red_light</item>
+        <item name="android:colorPrimary">@color/xmusic_red</item>
+        <item name="android:colorPrimaryDark">@color/xmusic_red</item>
+        <item name="android:colorAccent">@color/xmusic_red_light</item>
+    </style>
+</resources>
