@@ -44,6 +44,20 @@ El proyecto incluye la app de Android TV, la app de Android, la app de Wear OS, 
 
 ---
 
+## Demo
+
+<div align="center">
+
+<img src="assets/demo.gif" alt="Demo de XMusic TV reproduciendo Mary Jane Holland de Lady Gaga" width="80%" />
+
+<br/>
+
+<img src="assets/now-playing.webp" alt="Reproductor de XMusic TV con Mary Jane Holland de Lady Gaga" width="80%" />
+
+</div>
+
+---
+
 ## Características
 
 <table>
@@ -251,6 +265,20 @@ The project includes the Android TV app, the Android app, the Wear OS app, the w
 
 > [!IMPORTANT]
 > XMusic is not affiliated with, endorsed by, or connected to YouTube, Google or their related companies. Use the project at your own risk.
+
+---
+
+## Demo
+
+<div align="center">
+
+<img src="assets/demo.gif" alt="XMusic TV demo playing Mary Jane Holland by Lady Gaga" width="80%" />
+
+<br/>
+
+<img src="assets/now-playing.webp" alt="XMusic TV player with Mary Jane Holland by Lady Gaga" width="80%" />
+
+</div>
 
 ---
 
